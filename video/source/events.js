@@ -1,0 +1,18 @@
+const {ROB,T,ORDER}=require('./timeline.js');const fs=require('fs');const E=[],L=[];
+const e=(n,t,o={})=>E.push({n,t,...o});
+[.35,1.15,1.95,2.65].forEach((t,i)=>{e('pop',t,{p:420+i*110,g:1});});
+e('riser',1.9,{d:2.1,g:.9});e('whoosh',3.4,{g:.9});e('impact',4,{g:1.1});
+[4,5,6].forEach((t,i)=>e('thud',t+.05,{g:.7}));e('whoosh',6.35,{g:.6});
+ORDER.forEach((k,i)=>{const t=4.25+i*.5;e('boing',t,{p:170+i*28,g:.8,pan:[0,-.6,.5,-.5,.3,.7][i]});e('thud',t+.5,{g:.55});});
+e('whoosh',7.8,{g:.6});[8.1,8.35,8.6].forEach((t,i)=>e('pop',t,{p:600+i*120,g:.8}));
+ROB.forEach((r,i)=>{const t=T.rob+i*4;e('whoosh',t-.28,{g:1});e('boing',t+.08,{p:180+i*22,g:1});e('thud',t+.62,{g:.9});
+ r.title.forEach((_,j)=>e('pop',t+.25+j*.18,{p:460+j*160,g:.8}));
+ [.9,1.5,1.95].forEach((d,j)=>e('tick',t+d,{g:.9}));e('ding',t+2.75,{p:[88,91,86,88,91,93][i],g:.55});
+ L.push({k:r.k,t:t+.95,words:r.say.split(/[ |]/)});});
+e('whoosh',33.7,{g:1});e('impact',34,{g:.7});[34,35,36,37].forEach(t=>{e('boing',t+.02,{p:200+(t-34)*30,g:.6});e('thud',t+.5,{g:.5});});
+e('whoosh',37.7,{g:1});e('impact',38,{g:.7});
+[38.05,38.55].forEach((t,i)=>e('pop',t,{p:460+i*90}));e('whooshd',39.3,{g:.8});e('thud',39.75,{g:.8});[40,40.25,40.5,40.75].forEach((t,i)=>e('tick',t,{g:1}));
+e('ding',41,{p:93,g:.9});e('boing',41,{p:260,g:.8});[41.1,41.6,42.1].forEach((t,i)=>e('pop',t,{p:520+i*110}));
+e('riser',42.2,{d:1.8,g:.9});e('impact',44,{g:1.1});[44,44.25,44.5,44.75,45,45.25].forEach((t,i)=>e('boing',t,{p:180+i*25,g:.55}));
+e('whoosh',45.2,{g:.6});e('ding',45.7,{p:88,g:.6});e('ding',46.7,{p:91,g:.6});
+fs.writeFileSync('events.json',JSON.stringify(E));fs.writeFileSync('lines.json',JSON.stringify(L));
