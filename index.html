@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>צנצנת המשימות</title>
-<meta name="claude:search" content="A playful Hebrew to-do app. Every open task holds a glass marble; finishing the task sends its marble flying into a big glass jar with real bouncing physics. Lists, due dates, drag to reorder tasks and lists, undo, pasted text that Claude sorts into lists, weekly repeating tasks, courses pulled from Google Calendar, and a shelf of past weekly jars. Pink and white, rounded lettering. Also known as a task tracker, checklist or marble jar.">
+<meta name="claude:search" content="A playful Hebrew to-do app. Every open task holds a glass marble; finishing the task sends its marble flying into a big glass jar with real bouncing physics. Lists, due dates, drag to reorder tasks and lists, undo, pasted text that Claude sorts into lists, weekly repeating tasks, courses pulled from Google Calendar, and a shelf of past weekly jars. Deep petrol blue and white, rounded lettering, light or dark with the computer. Also known as a task tracker, checklist or marble jar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#1f0f1c);--ink:light-dark(#2a1230,#ffeaf1);--soft:light-dark(#75597a,#c3a1b8);
---jar:light-dark(#ffb3c7,#642344);--hole:light-dark(#f3e6ec,#35202f);--hover:light-dark(#fff0f4,#2e1828);
---act:light-dark(#2438e0,#ffd34d);--onact:light-dark(#fff,#2a1230);--late:light-dark(#c01f2f,#ff8d8d);--line:light-dark(#ecd5df,#4a2c40)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--bg:light-dark(#fff,#0e1a22);--ink:light-dark(#10263a,#e6f1f6);--soft:light-dark(#526a79,#9fb6c2);
+--jar:light-dark(#14556f,#0b3446);--hole:light-dark(#e6eef2,#22343f);--hover:light-dark(#eff6f9,#182a35);
+--act:light-dark(#2438e0,#ffd34d);--onact:light-dark(#fff,#10263a);--late:light-dark(#c01f2f,#ff8d8d);--line:light-dark(#d3e0e7,#2e4450)}
+/* follows the computer's own light or dark mode, by request */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Rubik,Arial,sans-serif;overflow:hidden}
@@ -54,9 +54,9 @@ li.ghost{opacity:.3}
 li.drop::before{content:"";position:absolute;inset:-3px 8px auto;height:5px;border-radius:3px;background:var(--act)}
 ul.end::after{content:"";display:block;height:5px;margin:0 8px;border-radius:3px;background:var(--act)}
 .m{width:48px;height:48px;flex:none;display:grid;place-items:center;touch-action:none;border-radius:50%}
-.m::before{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:var(--hole);box-shadow:inset 0 3px 5px #2a123033}
+.m::before{content:"";grid-area:1/1;width:32px;height:32px;border-radius:50%;background:var(--hole);box-shadow:inset 0 3px 5px #0c223033}
 .ball{grid-area:1/1;width:32px;height:32px;border-radius:50%;display:block;position:relative;transition:transform .16s cubic-bezier(.3,2,.5,1);
-background:radial-gradient(circle at 32% 26%,#fff 0 8%,#fff0 20%),radial-gradient(circle at 66% 76%,#ffffff70,#fff0 38%),radial-gradient(circle at 40% 35%,var(--c) 45%,color-mix(in srgb,var(--c),#1a0420 42%));box-shadow:0 3px 4px #2a123040}
+background:radial-gradient(circle at 32% 26%,#fff 0 8%,#fff0 20%),radial-gradient(circle at 66% 76%,#ffffff70,#fff0 38%),radial-gradient(circle at 40% 35%,var(--c) 45%,color-mix(in srgb,var(--c),#04121c 42%));box-shadow:0 3px 4px #0c223040}
 .m:hover .ball{transform:translateY(-4px) scale(1.1)}.m:active .ball{transform:scale(.9)}
 .done .ball{display:none}
 .new .ball{animation:pop .4s cubic-bezier(.3,1.9,.5,1)}
@@ -80,14 +80,14 @@ background:radial-gradient(circle at 32% 26%,#fff 0 8%,#fff0 20%),radial-gradien
 #courses [aria-checked=true] i{background:var(--act)}#courses [aria-checked=true] i::after{inset-inline-start:26px;background:var(--onact)}
 #cmsg{margin:10px 0;font-weight:500}#cmsg:empty{display:none}
 #empty{max-width:30em;padding:20px 0}#empty h2{font:600 28px/1.15 Fredoka,Rubik,sans-serif;margin-bottom:8px}#empty .b{margin-top:16px}
-#side{background:var(--jar);position:relative;display:flex;flex-direction:column;padding:22px 18px;transition:box-shadow .15s}
-#side.over{box-shadow:inset 0 0 0 7px var(--act)}
+#side{background:var(--jar);color:#fff;position:relative;display:flex;flex-direction:column;padding:22px 18px;transition:box-shadow .15s}
+#side.over{box-shadow:inset 0 0 0 7px #ffb000}
 #count{text-align:center;font:600 27px/1.15 Fredoka,Rubik,sans-serif}
 #tip{text-align:center;min-height:3em;padding-top:6px;overflow:hidden}
 #cv{flex:1 1 0;width:100%;height:0;min-height:0;contain:size;cursor:pointer;display:block;touch-action:manipulation}
 #side nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:12px}
-#side .b{background:light-dark(#ffffffb8,#ffffff1f)}#side .b:hover{background:light-dark(#fff,#ffffff38)}
-#toast{position:fixed;inset:auto 0 22px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#2a1230;color:#fff;border-radius:26px;padding:5px 22px;min-height:52px;display:flex;align-items:center;gap:16px;z-index:9;box-shadow:0 6px 20px #0004}
+#side .b{background:#ffffff26}#side .b:hover{background:#ffffff42}#side :focus-visible{outline-color:#ffd34d}
+#toast{position:fixed;inset:auto 0 22px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#0c2230;color:#fff;border-radius:26px;padding:5px 22px;min-height:52px;display:flex;align-items:center;gap:16px;z-index:9;box-shadow:0 6px 20px #0004}
 #toast button{min-height:44px;color:#ffd34d;font-weight:500}
 .fly{position:fixed;z-index:20;pointer-events:none;margin:0}
 .drag{position:fixed;z-index:20;pointer-events:none;display:flex;align-items:center;gap:8px;background:var(--bg);color:var(--ink);padding:6px 10px 6px 18px;border-radius:24px;box-shadow:0 10px 26px #0005;max-width:340px;rotate:-2deg}
@@ -95,7 +95,7 @@ background:radial-gradient(circle at 32% 26%,#fff 0 8%,#fff0 20%),radial-gradien
 dialog{border:0;border-radius:28px;background:var(--bg);color:var(--ink);padding:26px;width:min(700px,calc(100% - 32px));max-height:86%;overflow:auto}
 textarea{width:100%;display:block;resize:vertical;font:inherit;color:inherit;background:var(--hole);border:0;border-radius:18px;padding:16px}
 #sfoot{display:flex;align-items:center;gap:16px;margin-top:16px}#smsg{flex:1}#sgo{flex:none}
-dialog::backdrop{background:#2a1230a8}
+dialog::backdrop{background:#0c2230a8}
 dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 dialog h2{font:600 30px/1.1 Fredoka,Rubik,sans-serif}
 #jars{display:flex;flex-wrap:wrap;gap:0 10px}
@@ -489,8 +489,8 @@ function jarPath(){
 }
 function draw(){
   const d=devicePixelRatio||1;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,cv.clientWidth,cv.clientHeight);g.translate(ox,oy);g.scale(k,k);
-  g.fillStyle='#2a123026';g.beginPath();g.ellipse(CX,FLOOR+5,BODY*.96,9,0,0,7);g.fill();
-  jarPath();g.fillStyle='#ffffff4d';g.fill();
+  g.fillStyle='#0c223026';g.beginPath();g.ellipse(CX,FLOOR+5,BODY*.96,9,0,0,7);g.fill();
+  jarPath();g.fillStyle='#ffffff38';g.fill();
   balls.forEach(marble);
   jarPath();g.lineWidth=7;g.strokeStyle='#ffffffe6';g.lineJoin='round';g.stroke();
   g.beginPath();g.roundRect(CX-NECK-9,TOP-20,NECK*2+18,15,7);g.fillStyle='#ffffffe6';g.fill();
@@ -670,11 +670,11 @@ setInterval(()=>{if(begun)calendar()},30*60000);
 let desk=null;
 function icon(){
   const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
-  x.fillStyle='#ffb3c7';x.beginPath();x.roundRect(8,8,240,240,54);x.fill();
+  x.fillStyle='#14556f';x.beginPath();x.roundRect(8,8,240,240,54);x.fill();
   x.fillStyle='#ffffff70';x.beginPath();x.roundRect(62,72,132,150,34);x.fill();
   [[93,191,0],[139,191,1],[116,151,2],[162,153,3]].forEach(([a,b,i])=>{x.fillStyle=COL[i];x.beginPath();x.arc(a,b,23,0,7);x.fill();x.fillStyle='#ffffffd0';x.beginPath();x.arc(a-8,b-9,5,0,7);x.fill()});
   x.strokeStyle='#fff';x.lineWidth=11;x.beginPath();x.roundRect(62,72,132,150,34);x.stroke();
-  x.fillStyle='#2438e0';x.beginPath();x.roundRect(74,38,108,28,10);x.fill();return c.toDataURL('image/png');
+  x.fillStyle='#ffb000';x.beginPath();x.roundRect(74,38,108,28,10);x.fill();return c.toDataURL('image/png');
 }
 async function desktop(){
   const d=await window.claude?.use('desktop');if(!d)return;
